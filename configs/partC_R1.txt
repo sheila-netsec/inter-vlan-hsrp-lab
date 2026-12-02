@@ -1,0 +1,13 @@
+hostname R1
+interface gi0/0
+ ip address 10.0.1.2 255.255.255.252
+ no shutdown
+interface gi0/1
+ ip address 10.0.2.2 255.255.255.252
+ no shutdown
+interface loopback0
+ ip address 8.8.8.8 255.255.255.255
+router ospf 1
+ network 10.0.1.0 0.0.0.3 area 0
+ network 10.0.2.0 0.0.0.3 area 0
+ network 8.8.8.8 0.0.0.0 area 0
